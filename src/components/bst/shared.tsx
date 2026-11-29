@@ -1,0 +1,13 @@
+import { Link, useNavigate } from '@tanstack/react-router';
+import { ArrowLeft, LogOut, Heart, Building2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { companies, type Role } from '@/lib/campaigns';
+import { useCampaigns } from './store';
+import pcLogo from '@/assets/pc-logo.png.asset.json';
+export function Brand({red=false,compact=false}:{red?:boolean;compact?:boolean}) {return <img className={`brand-logo ${red?'red':''} ${compact?'compact':''}`} src="/bst-logo.svg" alt="Banc de Sang i Teixits"/>;}
+export function CompanyLogo({company,logo}:{company:string;logo?:string}){return logo?<img className="pc-logo" src={logo} alt={company}/>:company==='PCComponentes'?<img className="pc-logo" src={pcLogo.url} alt="PCComponentes"/>:<span className="public-company">{company}</span>;}
+export function AppHeader(){const {role,company,setRole,setCompany}=useCampaigns();const navigate=useNavigate();return <header className="app-header"><div className="header-left"><Link to="/campanyes" aria-label="Campanyes"><Brand red compact/></Link><span className="header-divider"/><span className="header-title">Plataforma de col·laboració</span></div><div className="header-controls"><select aria-label="Rol de demostració" className="role-select" value={role==='admin'?'admin':company} onChange={e=>{if(e.target.value==='admin')setRole('admin');else{setRole('empresa');setCompany(e.target.value);}void navigate({to:'/campanyes'});}}><option value="admin">Administrador BST</option>{companies.map(c=><option key={c} value={c}>Empresa · {c}</option>)}</select><span className="avatar">{role==='admin'?'BST':company.slice(0,2).toUpperCase()}</span><Button variant="bstQuiet" size="bstIcon" title="Sortir" aria-label="Sortir" asChild><Link to="/"><LogOut size={17}/></Link></Button></div></header>;}
+export function BackLink(){return <Link to="/campanyes" className="back-link"><ArrowLeft size={18}/>Campanyes</Link>;}
+export function DemoButtons(){const {setRole}=useCampaigns();return <div className="demo-access"><span className="demo-label">Accessos de demostració</span><Button variant="bstOutline" asChild><Link to="/campanyes" onClick={()=>setRole('admin')}><Heart size={16}/>Entrar com a administrador BST</Link></Button><Button variant="bstOutline" asChild><Link to="/campanyes" onClick={()=>setRole('empresa')}><Building2 size={16}/>Entrar com a empresa</Link></Button></div>;}
+export function Field({label,children}:{label:string;children:React.ReactNode}){return <div className="field"><label>{label}{children}</label></div>;}
+export function enterDemo(role:Role){return role;}

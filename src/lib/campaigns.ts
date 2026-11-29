@@ -1,0 +1,19 @@
+import mountain from '@/assets/mountain.jpg.asset.json';
+export type Validation = 'Pendent' | 'Acceptada' | 'Denegada';
+export type Role = 'admin' | 'empresa';
+export interface Campaign { id: string; name: string; company: string; start: string; end: string; description: string; title: string; text: string; image: string; logo: string; booking: string; thanks: string; reward: string; offer: string; validation: Validation }
+export const companies = ['PCComponentes', 'Mercadona', 'TecnoCampus'];
+export const emptyCampaign: Omit<Campaign, 'id'> = { name:'', company:'PCComponentes', start:'', end:'', description:'', title:'', text:'', image:'', logo:'', booking:'', thanks:'Moltes gràcies', reward:'', offer:'', validation:'Pendent' };
+export const seeds: Campaign[] = [
+ { ...emptyCampaign, id:'batecs-solidaris', name:'Batecs Solidaris', company:'Mercadona', start:'2026-10-10',end:'2026-11-11',validation:'Acceptada', description:'Sumem batecs, compartim vida. Una campanya de Mercadona per promoure la donació de sang.', title:'La comunitat de Mercadona dona sang.',text:'Junts amb el Banc de Sang i Teixits, fem el pas per donar.',image:mountain.url },
+ { ...emptyCampaign, id:'tecnodona', name:'Tecnodona', company:'TecnoCampus',start:'2026-11-11',end:'2026-12-11',validation:'Denegada', description:'La comunitat del TecnoCampus se suma a la donació de sang.',title:'La comunitat de TecnoCampus dona sang.',text:'Un petit gest que pot canviar moltes vides.' },
+ { ...emptyCampaign, id:'pccomponentes', name:'Dona sang amb PCComponentes', company:'PCComponentes',start:'2026-11-18',end:'2026-12-18',validation:'Acceptada',description:'La nostra comunitat té el poder de donar vida. PCComponentes i el Banc de Sang i Teixits unim forces per impulsar la donació de sang.',title:'La comunitat de PCComponentes dona sang.',text:'Junts amb el Banc de Sang i Teixits, fem el pas per donar.',image:mountain.url,booking:'https://donarsang.gencat.cat/ca/',reward:"Dona i emporta’t un 10% de descompte",offer:'https://www.pccomponentes.com/',thanks:'Moltes gràcies' },
+ { ...emptyCampaign, id:'batecs-novembre',name:'Batecs Solidaris · Novembre',company:'Mercadona',start:'2026-11-18',end:'2026-12-20',description:'Una nova oportunitat per sumar-nos a la donació de sang.',validation:'Pendent' }
+];
+export const STORAGE_KEY='bst-campaigns-v1';
+export function visibleCampaigns(rows: Campaign[],role: Role,company: string,query='') { return rows.filter(c => (role==='admin'||c.company===company) && `${c.name} ${c.company}`.toLocaleLowerCase().includes(query.toLocaleLowerCase())); }
+export function status(c:Campaign, today=new Date().toISOString().slice(0,10)) { if(c.validation==='Pendent')return 'Pendent de validació'; if(c.validation==='Denegada')return 'Campanya cancel·lada'; if(c.end&&c.end<today)return 'Finalitzada'; if(c.start&&c.start>today)return 'Programada'; return 'Activa'; }
+export function newCampaign(input: Omit<Campaign,'id'>,id:string):Campaign { return {...input,id,validation:'Pendent'}; }
+export function loadCampaigns(storage: Pick<Storage,'getItem'>):Campaign[] { try { const raw=storage.getItem(STORAGE_KEY); const rows=raw?JSON.parse(raw):null; return Array.isArray(rows)&&rows.every(c=>c&&typeof c.id==='string'&&typeof c.name==='string'&&companies.includes(c.company))?rows:seeds; }catch{return seeds;} }
+export function saveCampaigns(storage: Pick<Storage,'setItem'>,rows:Campaign[]) { storage.setItem(STORAGE_KEY,JSON.stringify(rows)); }
+export function pageHead(title:string,description='Plataforma de col·laboració amb empreses del Banc de Sang i Teixits de Catalunya.') { return {meta:[{title:`${title} · Banc de Sang i Teixits`},{name:'description',content:description},{property:'og:title',content:`${title} · Banc de Sang i Teixits`},{property:'og:description',content:description},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}; }
