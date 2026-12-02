@@ -1,0 +1,49 @@
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+
+spring:
+  application:
+    name: bst-collaboration-api
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/bst}
+    username: ${DATABASE_USERNAME:bst}
+    password: ${DATABASE_PASSWORD:bst}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+bst:
+  security:
+    jwt-secret: ${JWT_SECRET}
+    jwt-expiration: ${JWT_EXPIRATION:PT8H}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  storage:
+    directory: ${STORAGE_DIRECTORY:./uploads}
+    max-file-size: ${STORAGE_MAX_FILE_SIZE:5242880}
+  bootstrap:
+    reviewer-enabled: ${BST_REVIEWER_BOOTSTRAP_ENABLED:false}
+    reviewer-email: ${BST_REVIEWER_EMAIL:}
+    reviewer-password: ${BST_REVIEWER_PASSWORD:}
+    reviewer-name: ${BST_REVIEWER_NAME:BST Reviewer}
+  demo-data:
+    enabled: ${BST_DEMO_DATA_ENABLED:false}
+    mercadona-email: ${DEMO_MERCADONA_EMAIL:}
+    mercadona-password: ${DEMO_MERCADONA_PASSWORD:}
+    tecnocampus-email: ${DEMO_TECNOCAMPUS_EMAIL:}
+    tecnocampus-password: ${DEMO_TECNOCAMPUS_PASSWORD:}
+    pccomponentes-email: ${DEMO_PCCOMPONENTES_EMAIL:}
+    pccomponentes-password: ${DEMO_PCCOMPONENTES_PASSWORD:}

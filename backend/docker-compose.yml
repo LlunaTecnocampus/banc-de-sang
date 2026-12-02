@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-bst}
+      POSTGRES_USER: ${DATABASE_USERNAME:-bst}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-bst}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DATABASE_USERNAME:-bst} -d ${POSTGRES_DB:-bst}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  backend:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-bst}
+      DATABASE_USERNAME: ${DATABASE_USERNAME:-bst}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-bst}
+      STORAGE_DIRECTORY: /app/uploads
+    ports:
+      - "${SERVER_PORT:-8080}:8080"
+    volumes:
+      - uploads:/app/uploads
+
+volumes:
+  postgres_data:
+  uploads:
