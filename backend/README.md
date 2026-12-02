@@ -1,6 +1,6 @@
 # BST Collaboration API
 
-Spring Boot REST API for the BST collaboration platform. This project is intentionally backend-only; the existing frontend is not changed here.
+Spring Boot REST API for the BST collaboration platform. The full application is started from the repository-root Compose configuration.
 
 ## Requirements
 
@@ -8,17 +8,16 @@ Spring Boot REST API for the BST collaboration platform. This project is intenti
 - PostgreSQL 15+.
 - A base64-encoded JWT signing secret containing at least 256 bits.
 
-## Run with Docker Compose
+## Run the full stack with Docker Compose
 
-From `backend/`:
+From the repository root:
 
 ```sh
 cp .env.example .env
-# Set DATABASE_PASSWORD and JWT_SECRET in .env before starting.
 docker compose up --build
 ```
 
-The API listens on `http://localhost:8080`. PostgreSQL and uploaded files use named Docker volumes. The example passwords are development defaults only; change them before any non-local use.
+The frontend listens on `http://localhost:3000`, the API on `http://localhost:8080`, and PostgreSQL on `localhost:5432`. PostgreSQL and uploaded files use named Docker volumes. Compose includes a local-only JWT secret fallback; set unique credentials in the root `.env` before any non-local use.
 
 ## Run locally
 
@@ -38,7 +37,7 @@ Flyway applies database migrations at startup. Hibernate validates the migrated 
 
 ## Configuration
 
-Copy `.env.example` and configure:
+For local backend development, copy `backend/.env.example` and configure the values below. For the full Docker stack, use the repository-root `.env.example`.
 
 | Variable | Purpose |
 | --- | --- |
@@ -162,4 +161,4 @@ File response JSON is `{ "key": "campaigns/<generated-name>.jpg", "url": "/api/f
 
 ## Testing
 
-No automated tests are included, per project requirements. Build with `mvn -DskipTests package` or `docker compose build backend`.
+No automated tests are included, per project requirements. Build with `mvn -DskipTests package` from `backend/` or `docker compose build backend` from the repository root.
