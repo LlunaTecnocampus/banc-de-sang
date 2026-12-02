@@ -252,7 +252,11 @@ function Detail() {
               </div>
             </section>
             <section className="detail-section">
-              <h2>Codi QR</h2>
+              <h2>Codi QR i recompensa</h2>
+              <p className="detail-label">Descripció de la recompensa</p>
+              <p className="detail-description">
+                {campaign.reward || "Encara no s’ha afegit cap descripció."}
+              </p>
               <div className="qr-row">
                 <div>
                   {qr ? (
@@ -324,11 +328,13 @@ function Detail() {
                   <Copy size={15} />
                 </Button>
               </div>
-              <p className="detail-label">Enllaç per reclamar l’oferta</p>
+              <p className="detail-label">
+                Enllaç extern per reclamar l’oferta (opcional)
+              </p>
               <div className="link-control">
                 <input
                   aria-label="Enllaç per reclamar l’oferta"
-                  value={campaign.offer || "Encara no s’ha configurat"}
+                  value={campaign.offer || "Sense enllaç extern"}
                   readOnly
                 />
               </div>

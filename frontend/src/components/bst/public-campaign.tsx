@@ -170,14 +170,23 @@ export function PublicCampaign({
                 "Gràcies per formar part d’aquesta comunitat solidària."}
             </p>
           )}
-          <Button variant="bstYellow" onClick={reward ? claimReward : book}>
-            {reward
-              ? "Obtenir recompensa"
-              : "Consulta les sessions i reserva hora"}
-            <ArrowRight size={18} />
-          </Button>
-          {reward && !offerAvailable && (
-            <p className="form-help">Aquesta oferta no està vigent.</p>
+          {reward ? (
+            campaign.offer && offerAvailable ? (
+              <Button variant="bstYellow" onClick={claimReward}>
+                Obtenir recompensa <ArrowRight size={18} />
+              </Button>
+            ) : !offerAvailable ? (
+              <p className="form-help">Aquesta oferta no està vigent.</p>
+            ) : (
+              <p className="form-help">
+                Segueix les instruccions de la descripció per bescanviar la
+                recompensa.
+              </p>
+            )
+          ) : (
+            <Button variant="bstYellow" onClick={book}>
+              Consulta les sessions i reserva hora <ArrowRight size={18} />
+            </Button>
           )}
         </section>
         {!reward && (

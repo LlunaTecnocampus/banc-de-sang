@@ -178,7 +178,10 @@ export function CampaignProvider({ children }: { children: ReactNode }) {
       };
       const saved = campaign.id
         ? await campaignApi.update(campaign.id, request)
-        : await campaignApi.create(request, files.organizationId);
+        : await campaignApi.create(
+            request,
+            user?.role === "BST_REVIEWER" ? files.organizationId : undefined,
+          );
       const organizationId = files.organizationId ?? saved.organizationId;
       try {
         if (files.cover)
@@ -193,7 +196,7 @@ export function CampaignProvider({ children }: { children: ReactNode }) {
       );
       return toCampaign(saved, organization);
     },
-    [organizations, refresh],
+    [organizations, refresh, user],
   );
 
   const reviewCampaign = useCallback(

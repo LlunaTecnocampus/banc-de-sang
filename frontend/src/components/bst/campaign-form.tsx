@@ -304,10 +304,14 @@ export function CampaignForm({ existing }: { existing?: Campaign }) {
                   )}
                   {input(
                     "offer",
-                    "Enllaç per reclamar l’oferta",
+                    "Enllaç per reclamar l’oferta (opcional)",
                     "https://...",
                     "url",
                   )}
+                  <p className="form-help">
+                    Deixa’l buit si la recompensa es bescanvia presencialment.
+                    En desar, el camp quedarà sense enllaç extern.
+                  </p>
                 </div>
               </section>
             </div>
