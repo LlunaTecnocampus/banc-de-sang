@@ -37,7 +37,8 @@ export const Route = createFileRoute("/campanyes_/$id")({
 
 function Detail() {
   const { id } = Route.useParams();
-  const { rows, ready, user, save, deleteCampaign } = useCampaigns();
+  const { rows, ready, user, role, save, reviewCampaign, deleteCampaign } =
+    useCampaigns();
   const campaign = rows.find((row) => row.id === id);
   const [qr, setQr] = useState("");
   const [origin, setOrigin] = useState("");
@@ -47,6 +48,7 @@ function Detail() {
   > | null>(null);
   const [statsLoading, setStatsLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [reviewSaving, setReviewSaving] = useState(false);
 
   useEffect(() => {
     setOrigin(window.location.origin);
@@ -54,7 +56,7 @@ function Detail() {
   useEffect(() => {
     if (!campaign?.rewardSlug) return;
     QRCode.toDataURL(
-      `${window.location.origin}/recompensa/${encodeURIComponent(campaign.rewardSlug)}`,
+      `${window.location.origin}/reward/${encodeURIComponent(campaign.rewardSlug)}`,
       {
         width: 600,
         margin: 2,
@@ -117,7 +119,7 @@ function Detail() {
     );
 
   const landing = `${origin}/landing/${encodeURIComponent(campaign.slug)}`;
-  const rewardLanding = `${origin}/recompensa/${encodeURIComponent(campaign.rewardSlug)}`;
+  const rewardLanding = `${origin}/reward/${encodeURIComponent(campaign.rewardSlug)}`;
   async function copy(url: string) {
     try {
       await navigator.clipboard.writeText(url);
@@ -139,6 +141,34 @@ function Detail() {
       );
     } finally {
       setSaving(false);
+    }
+  }
+  async function updateStatus(validation: string) {
+    if (role !== "admin" || campaign.validation !== "Pendent") return;
+    const answer = window.prompt(
+      validation === "Acceptada"
+        ? "Comentari de validació (opcional)"
+        : "Motiu del rebuig (opcional)",
+    );
+    if (answer === null) return;
+    setReviewSaving(true);
+    try {
+      await reviewCampaign(
+        campaign.id,
+        validation === "Acceptada" ? "ACTIVE" : "DENIED",
+        answer,
+      );
+      toast.success(
+        validation === "Acceptada" ? "Campanya aprovada" : "Campanya rebutjada",
+      );
+    } catch (error) {
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "No s’ha pogut actualitzar l’estat.",
+      );
+    } finally {
+      setReviewSaving(false);
     }
   }
   async function remove() {
@@ -190,14 +220,31 @@ function Detail() {
               >
                 {status(campaign)}
               </span>
+              {role === "admin" && campaign.validation === "Pendent" && (
+                <label className="detail-validation">
+                  <span>Validació</span>
+                  <select
+                    className="validation pendent"
+                    aria-label={`Validació de ${campaign.name}`}
+                    value="Pendent"
+                    disabled={reviewSaving}
+                    onChange={(event) => void updateStatus(event.target.value)}
+                  >
+                    <option value="Pendent">Pendent</option>
+                    <option value="Acceptada">Acceptada</option>
+                    <option value="Denegada">Denegada</option>
+                  </select>
+                </label>
+              )}
               <span className="text-muted-foreground text-xs">
                 {campaign.company}
               </span>
             </div>
             {campaign.reviewComment && (
-              <p className="form-help">
-                Comentari de revisió: {campaign.reviewComment}
-              </p>
+              <aside className="review-comment">
+                <strong>Comentari de revisió</strong>
+                <p>{campaign.reviewComment}</p>
+              </aside>
             )}
             <section className="detail-section">
               <h2>Pàgina landing</h2>
@@ -231,7 +278,7 @@ function Detail() {
               </div>
               <div className="media-grid">
                 <div>
-                  <p className="detail-label">Imatge de fons</p>
+                  <p className="detail-label">Imatge de la campanya</p>
                   <div className="media-preview">
                     {campaign.image ? (
                       <img src={campaign.image} alt="Imatge de la campanya" />
@@ -254,7 +301,7 @@ function Detail() {
             <section className="detail-section">
               <h2>Codi QR i recompensa</h2>
               <p className="detail-label">Descripció de la recompensa</p>
-              <p className="detail-description">
+              <p className="detail-description reward-description-preview">
                 {campaign.reward || "Encara no s’ha afegit cap descripció."}
               </p>
               <div className="qr-row">
@@ -301,7 +348,7 @@ function Detail() {
                     </Button>
                     <Button variant="bstOutline" asChild>
                       <Link
-                        to="/recompensa/$id"
+                        to="/reward/$id"
                         params={{ id: campaign.rewardSlug }}
                       >
                         <ScanLine size={14} />

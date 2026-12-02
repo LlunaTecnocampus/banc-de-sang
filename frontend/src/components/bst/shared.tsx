@@ -14,8 +14,8 @@ export function Brand({
 }) {
   return (
     <img
-      className={`brand-logo ${red ? "red" : ""} ${compact ? "compact" : ""}`}
-      src="/bst-logo.svg"
+      className={`brand-logo ${compact ? "compact" : ""}`}
+      src={red ? "/bst-logo-red.svg" : "/bst-logo.svg"}
       alt="Banc de Sang i Teixits"
     />
   );

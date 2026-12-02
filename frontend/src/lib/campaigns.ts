@@ -107,7 +107,8 @@ export function toPublicReward(dto: PublicRewardDto): Campaign {
     rewardSlug: dto.slug,
     organizationId: 0,
     name: dto.campaignName,
-    company: dto.organizationName,
+    company: dto.organization.name,
+    logo: apiAssetUrl(dto.organization.logoUrl),
     title: "",
     thanks: dto.title,
     reward: dto.body,
@@ -118,6 +119,16 @@ export function toPublicReward(dto: PublicRewardDto): Campaign {
     validation: "Acceptada",
     reviewComment: "",
   };
+}
+
+export function rewardSlugFromCampaignName(name: string) {
+  return name
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 }
 
 export function visibleCampaigns(

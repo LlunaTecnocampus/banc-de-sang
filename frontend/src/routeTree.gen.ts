@@ -17,6 +17,7 @@ import { Route as CampanyesIdRouteImport } from './routes/campanyes_.$id'
 import { Route as CampanyesNovaRouteImport } from './routes/campanyes_.nova'
 import { Route as LandingIdRouteImport } from './routes/landing.$id'
 import { Route as RecompensaIdRouteImport } from './routes/recompensa.$id'
+import { Route as RewardIdRouteImport } from './routes/reward.$id'
 import { Route as CampanyesIdEditarRouteImport } from './routes/campanyes_.$id_.editar'
 
 const IndexRoute = IndexRouteImport.update({
@@ -59,6 +60,11 @@ const RecompensaIdRoute = RecompensaIdRouteImport.update({
   path: '/recompensa/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RewardIdRoute = RewardIdRouteImport.update({
+  id: '/reward/$id',
+  path: '/reward/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CampanyesIdEditarRoute = CampanyesIdEditarRouteImport.update({
   id: '/campanyes_/$id_/editar',
   path: '/campanyes/$id/editar',
@@ -74,6 +80,7 @@ export interface FileRoutesByFullPath {
   '/campanyes/nova': typeof CampanyesNovaRoute
   '/landing/$id': typeof LandingIdRoute
   '/recompensa/$id': typeof RecompensaIdRoute
+  '/reward/$id': typeof RewardIdRoute
   '/campanyes/$id/editar': typeof CampanyesIdEditarRoute
 }
 export interface FileRoutesByTo {
@@ -85,6 +92,7 @@ export interface FileRoutesByTo {
   '/campanyes/nova': typeof CampanyesNovaRoute
   '/landing/$id': typeof LandingIdRoute
   '/recompensa/$id': typeof RecompensaIdRoute
+  '/reward/$id': typeof RewardIdRoute
   '/campanyes/$id/editar': typeof CampanyesIdEditarRoute
 }
 export interface FileRoutesById {
@@ -97,6 +105,7 @@ export interface FileRoutesById {
   '/campanyes_/nova': typeof CampanyesNovaRoute
   '/landing/$id': typeof LandingIdRoute
   '/recompensa/$id': typeof RecompensaIdRoute
+  '/reward/$id': typeof RewardIdRoute
   '/campanyes_/$id_/editar': typeof CampanyesIdEditarRoute
 }
 export interface FileRouteTypes {
@@ -110,6 +119,7 @@ export interface FileRouteTypes {
     | '/campanyes/nova'
     | '/landing/$id'
     | '/recompensa/$id'
+    | '/reward/$id'
     | '/campanyes/$id/editar'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -121,6 +131,7 @@ export interface FileRouteTypes {
     | '/campanyes/nova'
     | '/landing/$id'
     | '/recompensa/$id'
+    | '/reward/$id'
     | '/campanyes/$id/editar'
   id:
     | '__root__'
@@ -132,6 +143,7 @@ export interface FileRouteTypes {
     | '/campanyes_/nova'
     | '/landing/$id'
     | '/recompensa/$id'
+    | '/reward/$id'
     | '/campanyes_/$id_/editar'
   fileRoutesById: FileRoutesById
 }
@@ -144,6 +156,7 @@ export interface RootRouteChildren {
   CampanyesNovaRoute: typeof CampanyesNovaRoute
   LandingIdRoute: typeof LandingIdRoute
   RecompensaIdRoute: typeof RecompensaIdRoute
+  RewardIdRoute: typeof RewardIdRoute
   CampanyesIdEditarRoute: typeof CampanyesIdEditarRoute
 }
 
@@ -205,6 +218,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RecompensaIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reward/$id': {
+      id: '/reward/$id'
+      path: '/reward/$id'
+      fullPath: '/reward/$id'
+      preLoaderRoute: typeof RewardIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/campanyes_/$id_/editar': {
       id: '/campanyes_/$id_/editar'
       path: '/campanyes/$id/editar'
@@ -224,6 +244,7 @@ const rootRouteChildren: RootRouteChildren = {
   CampanyesNovaRoute: CampanyesNovaRoute,
   LandingIdRoute: LandingIdRoute,
   RecompensaIdRoute: RecompensaIdRoute,
+  RewardIdRoute: RewardIdRoute,
   CampanyesIdEditarRoute: CampanyesIdEditarRoute,
 }
 export const routeTree = rootRouteImport

@@ -20,7 +20,12 @@ import {
   type CampaignRequest,
   type OrganizationDto,
 } from "@/lib/api";
-import { toCampaign, type Campaign, type Role } from "@/lib/campaigns";
+import {
+  rewardSlugFromCampaignName,
+  toCampaign,
+  type Campaign,
+  type Role,
+} from "@/lib/campaigns";
 
 interface CampaignFiles {
   organizationId?: number;
@@ -168,7 +173,7 @@ export function CampaignProvider({ children }: { children: ReactNode }) {
           externalOfferUrl: campaign.offer.trim() || null,
         },
         rewardLanding: {
-          ...(campaign.rewardSlug ? { slug: campaign.rewardSlug } : {}),
+          slug: rewardSlugFromCampaignName(campaign.name),
           title: campaign.thanks.trim() || "Moltes gràcies",
           body:
             campaign.reward.trim() ||

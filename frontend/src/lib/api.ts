@@ -163,7 +163,7 @@ export interface PublicRewardDto {
   title: string;
   body: string;
   campaignName: string;
-  organizationName: string;
+  organization: OrganizationDto;
   externalOfferUrl: string | null;
   validFrom: string;
   validUntil: string;

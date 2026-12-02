@@ -3,14 +3,11 @@ import { ArrowRight, Award, BarChart3, Building2, Droplets, HeartHandshake, Mega
 import { Button } from '@/components/ui/button';
 import { Brand } from '@/components/bst/shared';
 import { pageHead } from '@/lib/campaigns';
-import mercadonaLogo from '@/assets/mercadona-logo.png.asset.json';
-import pccomponentesLogo from '@/assets/pccomponentes-logo.png.asset.json';
-import tecnocampusLogo from '@/assets/tecnocampus-logo.png.asset.json';
 
 const partnerLogos = [
-  { src: mercadonaLogo.url, alt: 'Mercadona' },
-  { src: pccomponentesLogo.url, alt: 'PCComponentes' },
-  { src: tecnocampusLogo.url, alt: 'TecnoCampus' },
+  { src: '/partner-logos/mercadona.svg', alt: 'Mercadona' },
+  { src: '/partner-logos/pccomponentes.svg', alt: 'PCComponentes' },
+  { src: '/partner-logos/tecnocampus.png', alt: 'TecnoCampus' },
 ];
 
 export const Route = createFileRoute('/')({

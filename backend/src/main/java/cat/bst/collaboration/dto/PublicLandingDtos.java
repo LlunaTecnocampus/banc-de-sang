@@ -11,6 +11,6 @@ public final class PublicLandingDtos {
 
     public record RewardLandingResponse(
             String slug, String title, String body, String campaignName,
-            String organizationName, String externalOfferUrl,
+            CampaignDtos.OrganizationResponse organization, String externalOfferUrl,
             Instant validFrom, Instant validUntil, boolean available) {}
 }

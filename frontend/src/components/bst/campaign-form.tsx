@@ -285,7 +285,7 @@ export function CampaignForm({ existing }: { existing?: Campaign }) {
                     "Text informatiu",
                     "Escriu el missatge que veuran les persones que obrin l’enllaç.",
                   )}
-                  {fileField("cover", "Imatge de fons", coverPreview)}
+                  {fileField("cover", "Imatge de la campanya", coverPreview)}
                   {fileField("logo", "Logotip de l’empresa", logoPreview)}
                   <p className="form-help">
                     L’enllaç de reserva no està disponible al contracte actual

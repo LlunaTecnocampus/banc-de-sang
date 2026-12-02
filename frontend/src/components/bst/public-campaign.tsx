@@ -165,7 +165,7 @@ export function PublicCampaign({
               : campaign.reward || "Dona sang. Comparteix vida."}
           </h2>
           {reward && (
-            <p>
+            <p className="reward-description">
               {campaign.reward ||
                 "Gràcies per formar part d’aquesta comunitat solidària."}
             </p>

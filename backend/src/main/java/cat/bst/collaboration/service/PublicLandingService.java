@@ -47,8 +47,11 @@ public class PublicLandingService {
         requireActive(campaign);
         visits.save(new LandingVisit(campaign, LandingType.REWARD, Instant.now()));
         Instant now = Instant.now();
+        Organization organization = campaign.getOrganization();
+        var organizationDto = new CampaignDtos.OrganizationResponse(organization.getId(), organization.getName(),
+                organization.getLegalName(), campaignService.fileUrl(organization.getLogoStorageKey()));
         return new PublicLandingDtos.RewardLandingResponse(landing.getSlug(), landing.getTitle(), landing.getBody(),
-                campaign.getName(), campaign.getOrganization().getName(), offer.getExternalOfferUrl(),
+                campaign.getName(), organizationDto, offer.getExternalOfferUrl(),
                 offer.getValidFrom(), offer.getValidUntil(), offer.isAvailable(now));
     }
 
